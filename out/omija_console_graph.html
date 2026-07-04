@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigation Graph Workbench</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #111827;
+  --muted: #5b6472;
+  --line: #d7dde8;
+  --panel: #ffffff;
+  --bg: #f3f5f8;
+  --blue: #174ea6;
+  --blue-soft: #eef4ff;
+  --red: #b42318;
+  --red-soft: #fff3f0;
+  --green: #067647;
+  --green-soft: #ecfdf3;
+  --amber: #946200;
+  --amber-soft: #fff7df;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+header {
+  background: #111827;
+  color: white;
+  padding: 16px 24px;
+  border-bottom: 4px solid var(--blue);
+}
+main { max-width: 1380px; margin: 0 auto; padding: 18px 24px 28px; }
+h1 { margin: 8px 0 4px; font-size: 25px; letter-spacing: 0; }
+h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0; text-transform: uppercase; }
+p { margin: 0 0 10px; }
+.sub { color: var(--muted); }
+.kicker { color: #cbd5e1; font-size: 12px; font-weight: 800; }
+.tabs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.nav {
+  color: #dbe4ef;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  padding: 6px 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.nav.active { background: white; color: #111827; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr); gap: 14px; }
+.panel, .metric {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.metric strong { display: block; font-size: 24px; margin-top: 6px; }
+.metric span { color: var(--muted); font-size: 12px; font-weight: 800; }
+.badge {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.badge.blocked { background: var(--red-soft); border-color: #fecdca; color: var(--red); }
+.badge.ready { background: var(--green-soft); border-color: #abefc6; color: var(--green); }
+.badge.hold { background: var(--amber-soft); border-color: #fedf89; color: var(--amber); }
+.chain { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 8px; }
+.node {
+  min-height: 106px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  background: white;
+}
+.node.core { background: var(--blue-soft); border-color: #b2ddff; }
+.node.empty { background: #fafafa; border-style: dashed; }
+.node .type { display: block; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.node .name { display: block; font-weight: 850; margin-top: 5px; }
+.node .detail { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 7px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+@media (max-width: 980px) {
+  main { padding: 14px; }
+  .grid, .layout, .chain { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">OMIJA ONTOLOGY ENGINE - NO LIVE DATA MODE</div>
+  <h1>Investigation Graph Workbench</h1>
+  <p>The graph is ready for candidate evidence, but no evidence is loaded or displayed.</p>
+  <nav class="tabs"><a class='nav ' href='omija_console_core.html'>Core Console</a><a class='nav active' href='omija_console_graph.html'>Graph Workbench</a><a class='nav ' href='omija_console_response.html'>Response Review</a></nav>
+</header>
+<main>
+<section class="panel">
+  <h2>Empty Candidate Path</h2>
+  <div class="chain">
+    <div class="node empty"><span class="type">Candidate Signal</span><span class="name">Empty</span><span class="detail">No feed data loaded</span></div>
+    <div class="node core"><span class="type">Identity</span><span class="name">Resolved by `of`</span><span class="detail">Whose account</span></div>
+    <div class="node core"><span class="type">Target Asset</span><span class="name">Resolved by `targets`</span><span class="detail">What access surface</span></div>
+    <div class="node core"><span class="type">Supplier Path</span><span class="name">Supplier to Prime</span><span class="detail">Recursive graph path</span></div>
+    <div class="node core"><span class="type">Program Impact</span><span class="name">ProgramExposure</span><span class="detail">Decision endpoint</span></div>
+  </div>
+</section>
+<section class="panel">
+  <h2>Ontology Links</h2>
+  <table><thead><tr><th>Link</th><th>From</th><th>To</th><th>Purpose</th></tr></thead><tbody><tr><td>of</td><td>CredentialExposure</td><td>Identity</td><td>Whose account is involved</td></tr><tr><td>targets</td><td>CredentialExposure</td><td>Domain</td><td>What access surface is involved</td></tr><tr><td>belongs_to</td><td>Identity</td><td>Domain</td><td>Account ownership context</td></tr><tr><td>owns</td><td>Supplier</td><td>Domain</td><td>Supplier-operated asset</td></tr><tr><td>subcontractsTo</td><td>Supplier</td><td>Supplier</td><td>Recursive supply-chain path</td></tr><tr><td>supplies</td><td>Supplier</td><td>Prime</td><td>Supplier to prime relationship</td></tr><tr><td>runs</td><td>Prime</td><td>Program</td><td>Prime to protected program</td></tr><tr><td>traverses_*</td><td>CompromiseIncident</td><td>Path nodes</td><td>Audit drill-down</td></tr><tr><td>cites</td><td>NotificationDraft</td><td>Evidence objects</td><td>Draft provenance</td></tr></tbody></table>
+</section>
+</main>
+</body>
+</html>

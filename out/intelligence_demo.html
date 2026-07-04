@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Omija Dashboard</title>
+<title>Ontology Core Console</title>
 <style>
 :root {
   color-scheme: light;
-  --bg: #f4f6f8;
-  --panel: #ffffff;
-  --ink: #172033;
+  --ink: #111827;
   --muted: #5b6472;
-  --line: #d8dde6;
-  --alert: #b42318;
-  --alert-soft: #fff3f0;
-  --amber: #946200;
-  --amber-soft: #fff7df;
-  --blue: #175cd3;
-  --blue-soft: #eff6ff;
+  --line: #d7dde8;
+  --panel: #ffffff;
+  --bg: #f3f5f8;
+  --blue: #174ea6;
+  --blue-soft: #eef4ff;
+  --red: #b42318;
+  --red-soft: #fff3f0;
   --green: #067647;
   --green-soft: #ecfdf3;
+  --amber: #946200;
+  --amber-soft: #fff7df;
 }
 * { box-sizing: border-box; }
 body {
@@ -30,382 +30,94 @@ body {
 }
 header {
   background: #111827;
-  color: #f9fafb;
-  padding: 14px 24px;
-  border-bottom: 4px solid var(--alert);
+  color: white;
+  padding: 16px 24px;
+  border-bottom: 4px solid var(--blue);
 }
-.topline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  justify-content: space-between;
-}
-.kicker {
-  color: #cbd5e1;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-h1 {
-  margin: 8px 0 4px;
-  font-size: 24px;
-  letter-spacing: 0;
-}
-.header-copy {
+main { max-width: 1380px; margin: 0 auto; padding: 18px 24px 28px; }
+h1 { margin: 8px 0 4px; font-size: 25px; letter-spacing: 0; }
+h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0; text-transform: uppercase; }
+p { margin: 0 0 10px; }
+.sub { color: var(--muted); }
+.kicker { color: #cbd5e1; font-size: 12px; font-weight: 800; }
+.tabs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.nav {
   color: #dbe4ef;
-  margin: 0;
-  max-width: 980px;
-}
-main {
-  max-width: 1380px;
-  margin: 0 auto;
-  padding: 18px 24px 28px;
-}
-.badge, .status {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  font-size: 12px;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  padding: 6px 10px;
+  text-decoration: none;
   font-weight: 700;
-  white-space: nowrap;
 }
-.status {
-  background: var(--amber-soft);
-  border-color: #fedf89;
-  color: var(--amber);
-}
-.status.hot, .priority {
-  background: var(--alert-soft);
-  border-color: #fecdca;
-  color: var(--alert);
-}
-.badge.hold {
-  background: var(--amber-soft);
-  border-color: #fedf89;
-  color: var(--amber);
-}
-.badge.ok {
-  background: var(--green-soft);
-  border-color: #abefc6;
-  color: var(--green);
-}
-.summary {
-  display: grid;
-  grid-template-columns: 1.25fr repeat(4, minmax(145px, 1fr));
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.threat-picture, .metric, .panel {
+.nav.active { background: white; color: #111827; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr); gap: 14px; }
+.panel, .metric {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 6px;
-}
-.threat-picture {
-  border-left: 4px solid var(--alert);
-  padding: 14px 16px;
-}
-.threat-picture h2, .panel h2 {
-  margin: 0 0 8px;
-  font-size: 13px;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-.threat-picture p {
-  margin: 0;
-  color: var(--muted);
-  max-width: 760px;
-}
-.metric {
-  min-height: 88px;
-  padding: 13px;
-}
-.metric span {
-  color: var(--muted);
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-}
-.metric strong {
-  display: block;
-  font-size: 24px;
-  margin-top: 8px;
-}
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(330px, .9fr);
-  gap: 14px;
-}
-.panel {
   padding: 16px;
   margin-bottom: 14px;
 }
-.chain {
-  align-items: stretch;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(120px, 1fr));
-  gap: 8px;
-  margin: 16px 0 12px;
+.metric strong { display: block; font-size: 24px; margin-top: 6px; }
+.metric span { color: var(--muted); font-size: 12px; font-weight: 800; }
+.badge {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
 }
+.badge.blocked { background: var(--red-soft); border-color: #fecdca; color: var(--red); }
+.badge.ready { background: var(--green-soft); border-color: #abefc6; color: var(--green); }
+.badge.hold { background: var(--amber-soft); border-color: #fedf89; color: var(--amber); }
+.chain { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 8px; }
 .node {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  min-height: 96px;
-  padding: 10px;
-  position: relative;
-}
-.node.alert {
-  background: var(--alert-soft);
-  border-color: #fecdca;
-}
-.node.program {
-  background: var(--blue-soft);
-  border-color: #b2ddff;
-}
-.node .type {
-  color: var(--muted);
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.node .name {
-  display: block;
-  font-weight: 800;
-  margin-top: 4px;
-}
-.node .detail {
-  color: var(--muted);
-  display: block;
-  font-size: 12px;
-  margin-top: 4px;
-}
-.edge-labels {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(120px, 1fr));
-  gap: 8px;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-.edge-labels span {
-  border-top: 1px solid var(--line);
-  padding-top: 6px;
-}
-.mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
-}
-.sub {
-  color: var(--muted);
-}
-.path-list {
-  margin: 8px 0 0;
-  padding-left: 18px;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-th, td {
-  border-bottom: 1px solid var(--line);
-  padding: 8px 7px;
-  text-align: left;
-  vertical-align: top;
-}
-th {
-  color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-}
-td {
-  font-size: 13px;
-}
-.subhead td {
-  background: #f8fafc;
-  color: var(--muted);
-  font-weight: 800;
-  text-transform: uppercase;
-}
-.draft {
-  background: linear-gradient(135deg, #fff, #fff7df);
-  border-color: #fedf89;
-}
-.draft-watermark {
-  color: var(--amber);
-  font-weight: 900;
-  margin-bottom: 8px;
-}
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.feed-card {
+  min-height: 106px;
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 10px;
+  background: white;
 }
-.feed-card strong {
-  display: block;
-  margin-bottom: 4px;
-}
+.node.core { background: var(--blue-soft); border-color: #b2ddff; }
+.node.empty { background: #fafafa; border-style: dashed; }
+.node .type { display: block; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.node .name { display: block; font-weight: 850; margin-top: 5px; }
+.node .detail { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 7px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
 @media (max-width: 980px) {
   main { padding: 14px; }
-  .summary, .layout, .chain, .edge-labels, .footer-grid {
-    grid-template-columns: 1fr;
-  }
+  .grid, .layout, .chain { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 <header>
-  <div class="topline">
-    <div class="kicker">EXPOSURE EARLY WARNING · UNCLASSIFIED // OSINT</div>
-    <div class="status">FEED: DEGRADED / 401</div>
-  </div>
-  <h1>Current Threat Picture</h1>
-  <p class="header-copy">Supplier credential exposure is connected to a target
-  asset, supply-chain path, impacted programs, public OSINT context, and an
-  approval-gated response draft.</p>
+  <div class="kicker">OMIJA ONTOLOGY ENGINE - NO LIVE DATA MODE</div>
+  <h1>Ontology Core Console</h1>
+  <p>A Palantir-style operating surface for the supply-chain exposure problem, without live data ingestion.</p>
+  <nav class="tabs"><a class='nav active' href='omija_console_core.html'>Core Console</a><a class='nav ' href='omija_console_graph.html'>Graph Workbench</a><a class='nav ' href='omija_console_response.html'>Response Review</a></nav>
 </header>
-
 <main>
-  <section class="summary" aria-label="Operational summary">
-    <div class="threat-picture">
-      <h2>Operational Value</h2>
-      <p>Project Omija turns scattered exposure and OSINT signals into a
-      decision: which supplier creates a live path to a protected defense
-      program, why it matters now, and what should be reviewed first.</p>
-    </div>
-    <div class="metric"><span>Active Exposures</span><strong>1</strong></div>
-    <div class="metric"><span>Programs At Risk</span><strong>2</strong></div>
-    <div class="metric"><span>Supplier Affected</span><strong>sup-h</strong></div>
-    <div class="metric"><span>Highest Severity</span><strong>A</strong></div>
-  </section>
-
-  <div class="layout">
-    <section>
-      <div class="panel">
-        <h2>Ontology Path — Credential To Program</h2>
-        <p class="sub">The graph separates who owns the exposed account from
-        what asset it can access, then carries that path through supplier and
-        program relationships.</p>
-        <div class="chain">
-          <div class="node alert">
-            <span class="type">Supplier Account</span>
-            <span class="name">id:ops@micro-h.example</span>
-            <span class="detail">micro-h.example</span>
-          </div>
-          <div class="node alert">
-            <span class="type">Credential Artifact</span>
-            <span class="name">exp:micro-h:active</span>
-            <span class="detail">targets vpn.prime-x.example</span>
-          </div>
-          <div class="node alert">
-            <span class="type">Subcontractor</span>
-            <span class="name">sup-h</span>
-            <span class="detail">active compromise candidate</span>
-          </div>
-          <div class="node">
-            <span class="type">Prime</span>
-            <span class="name">prime-x</span>
-            <span class="detail">reachable via supplier chain</span>
-          </div>
-          <div class="node program">
-            <span class="type">Impacted Programs</span>
-            <span class="name">prog-harbor, prog-sentinel</span>
-            <span class="detail">blast radius confirmed</span>
-          </div>
-        </div>
-        <div class="edge-labels">
-          <span>of / targets · confidence 0.90</span>
-          <span>belongs_to / owns</span>
-          <span>subcontractsTo / supplies</span>
-          <span>runs / traverses_program</span>
-        </div>
-        <h2>Provenance Path</h2>
-        <ul class="path-list"><li><span class='mono'>sup-h -&gt; sup-f -&gt; prime-x -&gt; prog-sentinel</span></li><li><span class='mono'>sup-h -&gt; sup-f -&gt; prime-x -&gt; prog-harbor</span></li></ul>
-      </div>
-
-      <div class="panel">
-        <h2>Recommended Response — Analyst Review Required</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Priority</th>
-              <th>Action</th>
-              <th>Target Entity</th>
-              <th>Rationale</th>
-              <th>Owner</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody><tr><td><span class='priority'>P0</span></td><td>Disable exposed session and rotate credential</td><td>sup-h</td><td>Active supplier identity reaches target asset path</td><td>Supplier security owner</td><td><span class='badge hold'>Analyst review</span></td></tr><tr><td><span class='priority'>P1</span></td><td>Validate prime VPN / SSO access logs</td><td>prog-harbor, prog-sentinel</td><td>1200 access-relevant KEV items support urgency</td><td>Prime SOC</td><td><span class='badge hold'>Queued</span></td></tr><tr><td><span class='priority'>P2</span></td><td>Send advisory draft after human sign-off</td><td>sup-h</td><td>Evidence package cites incident and graph path</td><td>Program security lead</td><td><span class='badge hold'>Draft only</span></td></tr></tbody>
-        </table>
-      </div>
-    </section>
-
-    <aside>
-      <div class="panel">
-        <h2>Public Source Corroboration</h2>
-        <p class="sub">Target asset <span class="mono">vpn.prime-x.example</span>
-        is treated as <span class="mono">vpn</span>.
-        Public feeds add context; they do not replace the credential evidence.</p>
-        <table>
-          <thead>
-            <tr><th>Source</th><th>Signal</th><th>Summary</th><th>Status</th></tr>
-          </thead>
-          <tbody><tr><td>CISA KEV</td><td>Known exploited vulnerabilities</td><td>1200 access-relevant / 1631 total</td><td><span class='badge'>Corroborated</span></td></tr><tr><td>NVD CVE API</td><td>Critical VPN vulnerabilities</td><td>20 matching CVEs</td><td><span class='badge'>Corroborated</span></td></tr><tr><td>MITRE ATT&amp;CK</td><td>Credential and initial-access tactics</td><td>234 techniques selected</td><td><span class='badge'>Reference</span></td></tr><tr><td>abuse.ch URLhaus</td><td>Recent malicious URL telemetry</td><td>1000 recent rows sampled</td><td><span class='badge'>Reference</span></td></tr><tr class='subhead'><td colspan='4'>Target asset KEV examples</td></tr><tr><td>CVE-2026-20230</td><td>Cisco</td><td>Unified Communications Manager</td><td>Cisco Unified Communications Manager Server-Side Request Forgery (SSRF) Vulnerability</td></tr><tr><td>CVE-2026-20262</td><td>Cisco</td><td>Catalyst SD-WAN Manager</td><td>Cisco Catalyst SD-WAN Manager Directory or Path Traversal Vulnerability</td></tr><tr><td>CVE-2026-10520</td><td>Ivanti</td><td>Sentry</td><td>Ivanti Sentry OS Command Injection Vulnerability</td></tr><tr><td>CVE-2026-20245</td><td>Cisco</td><td>Catalyst SD-WAN Manager</td><td>Cisco Catalyst SD-WAN Manager Improper Encoding or Escaping of Output Vulnerability</td></tr></tbody>
-        </table>
-      </div>
-
-      <div class="panel draft">
-        <h2>Unsent Advisory — Draft</h2>
-        <div class="draft-watermark">DRAFT · NOT SENT · HUMAN SIGN-OFF REQUIRED</div>
-        <p><strong>Recipient:</strong> sup-h security owner</p>
-        <p><strong>Subject:</strong> Active credential exposure path to prog-harbor, prog-sentinel</p>
-        <p><strong>Body preview:</strong> We observed a supplier identity linked
-        to an exposure artifact targeting vpn.prime-x.example. The ontology path reaches
-        prog-harbor, prog-sentinel. Please review credential rotation, session revocation,
-        and access logs before export.</p>
-        <p><strong>Evidence attached:</strong> incident incident:micro-h:active,
-        12 target-asset KEV matches, Foundry path snapshot.</p>
-      </div>
-
-      <div class="panel">
-        <h2>Collection Status</h2>
-        <div class="footer-grid">
-          <div class="feed-card">
-            <strong>Public OSINT</strong>
-            <span class="badge ok">Live public feeds</span>
-            <p class="sub">NVD, CISA KEV, MITRE ATT&CK, URLhaus.</p>
-          </div>
-          <div class="feed-card">
-            <strong>Foundry OSDK</strong>
-            <span class="badge ok">Readback OK</span>
-            <p class="sub">Core ontology links and blast radius verified.</p>
-          </div>
-          <div class="feed-card">
-            <strong>Credential Feed</strong>
-            <span class="badge hold">DEGRADED / 401</span>
-            <p class="sub">endpoint and JWT iat look aligned; if status is 401, check issued key pair, account activation, API product enablement, or IP allowlist</p>
-          </div>
-        </div>
-      </div>
-    </aside>
-  </div>
-
+<section class="grid"><div class='metric'><span>Live Data</span><strong>Disabled</strong></div><div class='metric'><span>Sensitive Handling</span><strong>Blocked</strong></div><div class='metric'><span>Ontology Core</span><strong>Ready</strong></div><div class='metric'><span>Action Output</span><strong>Draft Only</strong></div></section>
+<div class="layout">
   <section class="panel">
-    <h2>Ontology Contract</h2>
-    <ul><li>CredentialExposure.of -&gt; Identity</li><li>CredentialExposure.targets -&gt; Domain</li><li>Identity.belongs_to -&gt; Domain</li><li>Domain.owner -&gt; Supplier / Prime</li><li>Supplier.subcontractsTo -&gt; Supplier</li><li>Supplier.supplies -&gt; Prime</li><li>Prime.runs -&gt; Program</li><li>CompromiseIncident.traverses_* -&gt; provenance path</li><li>NotificationDraft.cites -&gt; incident / evidence</li></ul>
-    <p class="sub">Generated at <span class="mono">2026-07-04T18:04:21.365230+00:00</span>.
-    Public OSINT is real public data. The Foundry credential seed is synthetic
-    unless the authorized live credential pipeline succeeds.</p>
+    <h2>Problem Solving Spine</h2>
+    <p class="sub">The page shows how the ontology engine turns a candidate
+    exposure into a supplier, program, risk, incident, and draft-review workflow.
+    Evidence slots are intentionally empty.</p>
+    <table><thead><tr><th>Step</th><th>Engine Function</th><th>Why It Matters</th></tr></thead><tbody><tr><td>1</td><td>Collect Candidate Signal</td><td>Input slot is intentionally empty. No feed data is pulled in this build.</td></tr><tr><td>2</td><td>Resolve Identity And Target</td><td>`of` and `targets` remain separate so cross-organization access is visible.</td></tr><tr><td>3</td><td>Traverse Supplier Path</td><td>`Supplier -&gt; Supplier -&gt; Prime -&gt; Program` explains blast radius.</td></tr><tr><td>4</td><td>Create Decision Objects</td><td>`RiskAssessment`, `CompromiseIncident`, and `ProgramExposure` hold the decision.</td></tr><tr><td>5</td><td>Prepare Human Review</td><td>`NotificationDraft` is never sent automatically.</td></tr></tbody></table>
   </section>
+  <aside class="panel">
+    <h2>Policy Gates</h2>
+    <table><thead><tr><th>Surface</th><th>State</th><th>Reason</th></tr></thead><tbody><tr><td>Live credential feed</td><td>Disabled</td><td>Code boundary intentionally empty</td></tr><tr><td>Public feed fetching</td><td>Disabled</td><td>Use candidate slots, not direct collection</td></tr><tr><td>Raw secrets</td><td>Blocked</td><td>No password, cookie, JWT, or bearer token storage</td></tr><tr><td>Notification sending</td><td>Blocked</td><td>Draft only, human approval required</td></tr></tbody></table>
+  </aside>
+</div>
 </main>
 </body>
 </html>

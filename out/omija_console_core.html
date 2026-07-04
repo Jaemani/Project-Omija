@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontology Core Console</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #111827;
+  --muted: #5b6472;
+  --line: #d7dde8;
+  --panel: #ffffff;
+  --bg: #f3f5f8;
+  --blue: #174ea6;
+  --blue-soft: #eef4ff;
+  --red: #b42318;
+  --red-soft: #fff3f0;
+  --green: #067647;
+  --green-soft: #ecfdf3;
+  --amber: #946200;
+  --amber-soft: #fff7df;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+header {
+  background: #111827;
+  color: white;
+  padding: 16px 24px;
+  border-bottom: 4px solid var(--blue);
+}
+main { max-width: 1380px; margin: 0 auto; padding: 18px 24px 28px; }
+h1 { margin: 8px 0 4px; font-size: 25px; letter-spacing: 0; }
+h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0; text-transform: uppercase; }
+p { margin: 0 0 10px; }
+.sub { color: var(--muted); }
+.kicker { color: #cbd5e1; font-size: 12px; font-weight: 800; }
+.tabs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.nav {
+  color: #dbe4ef;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  padding: 6px 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.nav.active { background: white; color: #111827; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr); gap: 14px; }
+.panel, .metric {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.metric strong { display: block; font-size: 24px; margin-top: 6px; }
+.metric span { color: var(--muted); font-size: 12px; font-weight: 800; }
+.badge {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.badge.blocked { background: var(--red-soft); border-color: #fecdca; color: var(--red); }
+.badge.ready { background: var(--green-soft); border-color: #abefc6; color: var(--green); }
+.badge.hold { background: var(--amber-soft); border-color: #fedf89; color: var(--amber); }
+.chain { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 8px; }
+.node {
+  min-height: 106px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  background: white;
+}
+.node.core { background: var(--blue-soft); border-color: #b2ddff; }
+.node.empty { background: #fafafa; border-style: dashed; }
+.node .type { display: block; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.node .name { display: block; font-weight: 850; margin-top: 5px; }
+.node .detail { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 7px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+@media (max-width: 980px) {
+  main { padding: 14px; }
+  .grid, .layout, .chain { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">OMIJA ONTOLOGY ENGINE - NO LIVE DATA MODE</div>
+  <h1>Ontology Core Console</h1>
+  <p>A Palantir-style operating surface for the supply-chain exposure problem, without live data ingestion.</p>
+  <nav class="tabs"><a class='nav active' href='omija_console_core.html'>Core Console</a><a class='nav ' href='omija_console_graph.html'>Graph Workbench</a><a class='nav ' href='omija_console_response.html'>Response Review</a></nav>
+</header>
+<main>
+<section class="grid"><div class='metric'><span>Live Data</span><strong>Disabled</strong></div><div class='metric'><span>Sensitive Handling</span><strong>Blocked</strong></div><div class='metric'><span>Ontology Core</span><strong>Ready</strong></div><div class='metric'><span>Action Output</span><strong>Draft Only</strong></div></section>
+<div class="layout">
+  <section class="panel">
+    <h2>Problem Solving Spine</h2>
+    <p class="sub">The page shows how the ontology engine turns a candidate
+    exposure into a supplier, program, risk, incident, and draft-review workflow.
+    Evidence slots are intentionally empty.</p>
+    <table><thead><tr><th>Step</th><th>Engine Function</th><th>Why It Matters</th></tr></thead><tbody><tr><td>1</td><td>Collect Candidate Signal</td><td>Input slot is intentionally empty. No feed data is pulled in this build.</td></tr><tr><td>2</td><td>Resolve Identity And Target</td><td>`of` and `targets` remain separate so cross-organization access is visible.</td></tr><tr><td>3</td><td>Traverse Supplier Path</td><td>`Supplier -&gt; Supplier -&gt; Prime -&gt; Program` explains blast radius.</td></tr><tr><td>4</td><td>Create Decision Objects</td><td>`RiskAssessment`, `CompromiseIncident`, and `ProgramExposure` hold the decision.</td></tr><tr><td>5</td><td>Prepare Human Review</td><td>`NotificationDraft` is never sent automatically.</td></tr></tbody></table>
+  </section>
+  <aside class="panel">
+    <h2>Policy Gates</h2>
+    <table><thead><tr><th>Surface</th><th>State</th><th>Reason</th></tr></thead><tbody><tr><td>Live credential feed</td><td>Disabled</td><td>Code boundary intentionally empty</td></tr><tr><td>Public feed fetching</td><td>Disabled</td><td>Use candidate slots, not direct collection</td></tr><tr><td>Raw secrets</td><td>Blocked</td><td>No password, cookie, JWT, or bearer token storage</td></tr><tr><td>Notification sending</td><td>Blocked</td><td>Draft only, human approval required</td></tr></tbody></table>
+  </aside>
+</div>
+</main>
+</body>
+</html>
